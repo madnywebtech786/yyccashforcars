@@ -5,6 +5,9 @@ import { marked } from "marked";
 import Breadcrumb from "../../components/Breadcrumb";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
 
+// Regenerate so scheduled posts appear without a new deploy.
+export const revalidate = 900;
+
 export async function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
 }

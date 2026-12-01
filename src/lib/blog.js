@@ -31,6 +31,18 @@ const parseFrontMatter = (raw) => {
   return { data, content };
 };
 
+// Posts dated after today (Alberta time) stay hidden until that day.
+const isScheduled = (date) => {
+  if (!date) return false;
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Edmonton",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+  return date > today;
+};
+
 export const getPostSlugs = () => {
   if (!fs.existsSync(postsDirectory)) return [];
   return fs
@@ -52,6 +64,8 @@ export const getPostBySlug = (slug) => {
 
   const file = fs.readFileSync(fullPath, "utf8");
   const { data, content } = parseFrontMatter(file);
+
+  if (isScheduled(data.date)) return null;
 
   return {
     slug: realSlug,

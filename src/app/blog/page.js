@@ -31,6 +31,9 @@ export const metadata = {
   },
 };
 
+// Regenerate so scheduled posts appear without a new deploy.
+export const revalidate = 900;
+
 export default function BlogIndexPage() {
   const posts = getAllPosts();
 

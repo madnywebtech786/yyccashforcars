@@ -1,5 +1,8 @@
 import { getAllPosts } from "@/lib/blog";
 
+// Regenerate so scheduled posts appear without a new deploy.
+export const revalidate = 900;
+
 const escapeXml = (value) =>
   value
     .replaceAll("&", "&amp;")

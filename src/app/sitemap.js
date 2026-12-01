@@ -1,6 +1,9 @@
 import { getAllPosts } from "@/lib/blog";
 import { baseUrl, fallbackImages, staticPages } from "@/lib/seo";
 
+// Regenerate so scheduled posts appear without a new deploy.
+export const revalidate = 900;
+
 export default function sitemap() {
   const now = new Date().toISOString();
 
