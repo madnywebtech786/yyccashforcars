@@ -18,10 +18,14 @@ export async function generateMetadata({ params }) {
   }
 
   const metaTitle = post.metaTitle || post.title;
-  const pageTitle =
-    slug === "care-first-renewal-sell-second-car-calgary"
-      ? metaTitle
-      : `${metaTitle} - YYC Cash for Cars`;
+  const unsuffixedTitleSlugs = [
+    "care-first-renewal-sell-second-car-calgary",
+    "car-broke-down-highway-2-red-deer",
+    "moving-from-red-deer-sell-or-ship-car",
+  ];
+  const pageTitle = unsuffixedTitleSlugs.includes(slug)
+    ? metaTitle
+    : `${metaTitle} - YYC Cash for Cars`;
   const metaDescription = post.metaDescription || post.description;
   const canonical = `https://www.yyccash.com/blog/${post.slug}`;
   const coverUrl = post.cover
