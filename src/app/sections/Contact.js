@@ -7,7 +7,7 @@ export default function ContactForm({ onSide = false }) {
     name: "",
     phone: "",
     email: "",
-    city: "",
+    address: "",
     carDetail: "",
     reason: "",
   });
@@ -46,7 +46,7 @@ export default function ContactForm({ onSide = false }) {
     } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
       newErrors.email = "Email is invalid";
     }
-    if (!formData.city.trim()) newErrors.city = "City is required";
+    if (!formData.address.trim()) newErrors.address = "Address is required";
     if (!formData.carDetail.trim())
       newErrors.carDetail = "Car detail is required";
     if (!formData.reason.trim())
@@ -72,7 +72,7 @@ export default function ContactForm({ onSide = false }) {
       formDataToSend.append("name", formData.name);
       formDataToSend.append("phone", formData.phone);
       formDataToSend.append("email", formData.email);
-      formDataToSend.append("city", formData.city);
+      formDataToSend.append("address", formData.address);
       formDataToSend.append("carDetail", formData.carDetail);
       formDataToSend.append("reason", formData.reason);
       formDataToSend.append("pageUrl", window.location.href);
@@ -88,7 +88,7 @@ export default function ContactForm({ onSide = false }) {
           name: "",
           phone: "",
           email: "",
-          city: "",
+          address: "",
           carDetail: "",
           reason: "",
         });
@@ -189,24 +189,24 @@ export default function ContactForm({ onSide = false }) {
 
           <div>
             <label
-              htmlFor="city"
+              htmlFor="address"
               className={`block text-sm font-medium ${textColor} mb-1 `}
             >
-              City *
+              Address *
             </label>
             <input
               type="text"
-              id="city"
-              name="city"
-              value={formData.city}
+              id="address"
+              name="address"
+              value={formData.address}
               onChange={handleInputChange}
               className={`w-full px-4 py-2 ${textColor}  rounded-lg border ${placeHolderColor} dark:placeholder:text-gray-400  ${
-                errors.city ? "border-red-500" : "border-gray-300"
+                errors.address ? "border-red-500" : "border-gray-300"
               } focus:ring-2 focus:ring-primary focus:border-transparent`}
-              placeholder="Enter your city"
+              placeholder="Enter your address"
             />
-            {errors.city && (
-              <p className="text-red-500 text-sm mt-1">{errors.city}</p>
+            {errors.address && (
+              <p className="text-red-500 text-sm mt-1">{errors.address}</p>
             )}
           </div>
         </div>

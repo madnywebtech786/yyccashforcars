@@ -18,7 +18,7 @@ export async function POST(request) {
   const name = formData.get("name")?.toString() || "";
   const phone = formData.get("phone")?.toString() || "";
   const email = formData.get("email")?.toString() || "";
-  const city = formData.get("city")?.toString() || "";
+  const address = formData.get("address")?.toString() || "";
   const carDetail = formData.get("carDetail")?.toString() || "";
   const reason = formData.get("reason")?.toString() || "";
   const pageUrl = formData.get("pageUrl")?.toString() || "";
@@ -119,9 +119,9 @@ export async function POST(request) {
             </div>
 
             <div style="margin-bottom: 14px; background: rgba(248, 250, 252, 0.8); padding: 16px; border-radius: 12px; border: 1px solid #e2e8f0; min-width: 0;">
-              <div style="font-size: 12px; color: #64748b; margin-bottom: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">City</div>
+              <div style="font-size: 12px; color: #64748b; margin-bottom: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Address</div>
               <div style="font-weight: 600; font-size: 15px; word-break: break-word; line-height: 1.4;">${escapeHtml(
-                city || "—"
+                address || "—"
               )}</div>
             </div>
 
@@ -185,7 +185,7 @@ export async function POST(request) {
         cc: process.env.CONTACT_CC.trim(),
       }),
       bcc: "cashforcarsinquiries@gmail.com",
-      subject: `New contact from ${name} — ${city}`,
+      subject: `New contact from ${name} — ${address}`,
       html,
       attachments,
     });

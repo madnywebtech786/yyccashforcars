@@ -136,7 +136,7 @@ export default function page() {
                   "Year, make, and model",
                   "Running or non-running condition",
                   "Damage, rust, or missing parts",
-                  "Your city or pickup location",
+                  "Your pickup address",
                   "Why you want to sell it",
                 ].map((item) => (
                   <div
